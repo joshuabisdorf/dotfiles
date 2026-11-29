@@ -22,9 +22,8 @@ The Windows Terminal settings path is selected from the existing packaged or
 unpackaged user-data directory, preferring the packaged directory. The setup
 script uses a packaged path by default if neither exists.
 
-VS Code extension IDs come from `vscode/extensions.txt` on both supported
-desktop platforms. They are installed or removed using the `code` CLI, **not**
-tracked using sidecars.
+VS Code extensions are managed manually through VS Code or the `code` CLI. The
+setup scripts do not install, update, or remove extensions.
 
 Under WSL, the Linux entry point manages the Unix-side Git, Bash, Readline, and
 Vim files; it does not manage Windows-side VS Code. Use the native Windows

@@ -42,11 +42,20 @@
     "insertFinalNewline": true,
     "trimFinalNewlines": true
   },
+  "dev": {
+    "containers": {
+      "defaultExtensions": [],
+      "copyGitConfig": true
+    }
+  },
   "python": {
+    "languageServer": "Pylance",
     "analysis": {
       "typeCheckingMode": "basic",
       "autoImportCompletions": true,
-      "diagnosticMode": "openFilesOnly"
+      "diagnosticMode": "openFilesOnly",
+      "autoSearchPaths": true,
+      "indexing": true
     }
   },
   "python-envs": {
@@ -61,18 +70,78 @@
   "[python]": {
     "editor": {
       "defaultFormatter": "ms-python.black-formatter",
+      "detectIndentation": false,
+      "insertSpaces": true,
+      "tabSize": 4,
       "formatOnSave": true,
       "formatOnSaveMode": "file"
     }
+  },
+  "debugpy": {
+    "debugJustMyCode": true
   },
   "C_Cpp": {
     "formatting": "clangFormat",
     "clang_format_style": "Google",
     "clang_format_fallbackStyle": "Google"
   },
+  "[c]": {
+    "editor": {
+      "defaultFormatter": "ms-vscode.cpptools",
+      "insertSpaces": true,
+      "tabSize": 2,
+      "formatOnSave": true,
+      "formatOnSaveMode": "file"
+    }
+  },
+  "[cpp]": {
+    "editor": {
+      "defaultFormatter": "ms-vscode.cpptools",
+      "insertSpaces": true,
+      "tabSize": 2,
+      "formatOnSave": true,
+      "formatOnSaveMode": "file"
+    }
+  },
+  "bashIde": {
+    "shellcheckPath": "",
+    "shfmt": {
+      "path": "shfmt",
+      "ignoreEditorconfig": false,
+      "languageDialect": "auto"
+    }
+  },
+  "shellcheck": {
+    "enable": true,
+    "run": "onType",
+    "enableQuickFix": true
+  },
+  "[shellscript]": {
+    "editor": {
+      "defaultFormatter": "mads-hartmann.bash-ide-vscode",
+      "insertSpaces": true,
+      "tabSize": 2,
+      "formatOnSave": true,
+      "formatOnSaveMode": "file"
+    },
+    "files": {
+      "eol": "\n"
+    }
+  },
   "[markdown]": {
+    "editor": {
+      "insertSpaces": true,
+      "tabSize": 2,
+      "wordWrap": "on",
+      "formatOnSave": false
+    },
     "files": {
       "trimTrailingWhitespace": false
+    }
+  },
+  "markdown": {
+    "updateLinksOnFileMove": {
+      "enabled": "prompt"
     }
   },
   "extensions": {
