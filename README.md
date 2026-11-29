@@ -98,7 +98,7 @@ Available Linux components are:
 - `bash`: interactive Bash configuration through GNU Stow;
 - `readline`: Readline key bindings through GNU Stow;
 - `vim`: Vim configuration through GNU Stow;
-- `vscode`: VS Code settings, keyboard shortcuts, and clang-format on desktop Linux.
+- `vscode`: VS Code settings and keyboard shortcuts on desktop Linux.
 
 Use `--all` to select every Linux component. It is a selector flag, not a component name.
 
@@ -148,7 +148,7 @@ Available Windows components are:
 
 - `git`: shared Git user configuration;
 - `powershell`: PowerShell 7 Current User/All Hosts profile;
-- `vscode`: VS Code settings, keyboard shortcuts, and clang-format;
+- `vscode`: VS Code settings and keyboard shortcuts;
 - `terminal`: Windows Terminal settings.
 
 Use `-All` to select every Windows component. `--all` is also accepted for symmetry with Linux. The selector is not a component name.
@@ -170,7 +170,8 @@ On Windows, Git, VS Code, and Windows Terminal configuration is copied into the 
 `uninstall` removes managed GNU Stow links, tracked copied settings, and the
 managed Windows PowerShell profile shim. It refuses to delete unrelated
 configuration. VS Code extensions are managed manually and are never installed
-or removed by the setup scripts.
+or removed by the setup scripts. Install and manage extensions manually through
+VS Code or the `code` CLI.
 
 A Stow package can fail to install when an unmanaged file already exists at
 the target path. Back up or move the conflicting file yourself and retry;
@@ -238,7 +239,6 @@ VS Code configuration lives in:
 
 ```text
 vscode/
-├── .clang-format
 ├── keybindings.json
 └── settings.json
 ```
@@ -250,43 +250,9 @@ VS Code does not automatically reveal the active editor in the Explorer
 (`explorer.autoReveal: false`). Press `Ctrl+Shift+R` to reveal the active file
 on demand via `vscode/keybindings.json`.
 
-The C/C++ Themes extension labels the selected theme in the GUI as `Dark (Visual Studio - C/C++)`. VS Code stores that selection in `settings.json` as:
-
-```json
-"workbench.colorTheme": "Visual Studio Dark - C++"
-```
-
-C/C++ formatting is defined in `vscode/.clang-format`: Google style, with
-pointer and reference alignment explicitly set to `Left`. It sorts includes
-case-insensitively into separate blocks, in this order:
-
-1. Corresponding source header (automatically detected by matching basename);
-2. Project headers (double-quoted includes);
-3. Third-party headers (angle-bracket paths and known standalone libraries);
-4. Standard C and C++ library headers;
-5. Operating-system and platform headers.
-
-Header categories are regular-expression heuristics, not compiler include-path
-analysis. Adjust `IncludeCategories` in a project's own `.clang-format` if,
-for example, its third-party headers use nonstandard naming conventions or
-its own headers use angle brackets.
-
-VS Code uses `C_Cpp.clang_format_style: file` to prefer the closest project
-configuration, and `C_Cpp.clang_format_fallbackStyle: none` to avoid
-substituting a different inline style when no configuration can be discovered.
-
-The setup entry points treat VS Code as one component: settings,
-keyboard shortcuts, and `.clang-format`. They install a managed copy of
-`vscode/.clang-format` at `~/.clang-format` on Linux or `$HOME\.clang-format`
-on Windows. On reinstall, the copy is refreshed; uninstall removes it only
-if its ownership marker matches.
-
-Clang-format locates the nearest `.clang-format` in the source file's
-directory or an ancestor. Accordingly, a project's `.clang-format`
-overrides the managed home-directory backup, which is discovered for projects
-under `$HOME` (or `%USERPROFILE%` on Windows). For projects outside the home
-directory, clang-format **cannot** automatically fall back to this home file.
-Those projects must have their own config or be given an explicit formatter path.
+VS Code uses the built-in Google clang-format style directly, so no separate
+`.clang-format` file or home-directory installation is required. Projects can
+still add their own `.clang-format` when they need project-specific formatting.
 
 Settings and keyboard shortcuts use the normal VS Code user locations:
 
@@ -294,8 +260,9 @@ Settings and keyboard shortcuts use the normal VS Code user locations:
 - Windows: `%APPDATA%\Code\User\`.
 
 The setup scripts copy both `settings.json` and `keybindings.json` to these
-directories. Copied VS Code settings, keyboard shortcuts, and `.clang-format`
-each have an ownership marker. Unmanaged existing files are not overwritten unless force is explicitly requested.
+directories. Copied VS Code settings and keyboard shortcuts each have an
+ownership marker. Unmanaged existing files are not overwritten unless force is
+explicitly requested.
 
 ### Python development
 
@@ -304,8 +271,8 @@ configured Python tooling. User settings enable basic Pylance type checking,
 auto-import suggestions, open-file diagnostics, four-space indentation, and
 Black formatting on save. The Python Debugger extension defaults to stepping
 through application code; project `launch.json` files can override that choice.
-The bundled Black formatter does not require fetching
-the Python `black` package separately after the extension is installed.
+The bundled Black formatter does not require fetching the Python `black` package
+separately after the extension is installed.
 
 The default Python environment manager remains the extension's built-in `venv`
 default. `python-envs.alwaysUseUv` is disabled to avoid automatically routing
@@ -317,8 +284,8 @@ rather than modifying shell startup files.
 Install Bash IDE and ShellCheck manually. Bash IDE provides language features
 and formats shell files with `shfmt`; install that executable on `PATH` in the
 environment where the extension runs, including WSL or a development container.
-Shell files use two spaces and LF line endings. Project `.editorconfig` files
-can guide shfmt formatting, and shell dialect detection remains automatic.
+Shell files use two spaces and LF line endings, with automatic shell dialect
+detection.
 
 The dedicated ShellCheck extension provides diagnostics while typing and quick
 fixes. Bash IDE's separate ShellCheck integration is disabled to avoid duplicate
@@ -449,7 +416,7 @@ scripts and run their dry runs before performing live installation.
 
 CI validates both public setup entry points.
 
-Linux validation covers Bash syntax, ShellCheck, Git and Vim configuration, commented VS Code settings and strict JSON configuration, component listing, dry runs, Stow install/reinstall/uninstall behavior, and Bash defaults.
+Linux validation covers Bash syntax, ShellCheck, Git and Vim configuration, strict JSON settings, component listing, dry runs, Stow install/reinstall/uninstall behavior, and Bash defaults.
 
 Windows validation parses PowerShell, validates JSON settings, checks the component interface, tests profile/prompt behavior and terminal defaults, exercises the Windows all-components dry run, and verifies that obsolete component installer scripts are absent.
 
