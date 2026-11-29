@@ -5,7 +5,6 @@ REPO_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 readonly REPO_DIR
 readonly VSCODE_MARKER='joshuabisdorf/dotfiles:vscode-settings'
 readonly VSCODE_KEYBINDINGS_MARKER='joshuabisdorf/dotfiles:vscode-keybindings'
-readonly CLANG_FORMAT_MARKER='joshuabisdorf/dotfiles:clang-format'
 readonly -a STOW_COMPONENTS=(git bash readline vim)
 readonly -a COMPONENTS=(git bash readline vim vscode)
 
@@ -234,7 +233,7 @@ configure_managed_copy() {
 # Arg: $1 - Action.
 # Arg: $2 - Dry-run flag.
 # Arg: $3 - Force flag.
-# Behavior: Uses XDG_CONFIG_HOME for settings and keyboard shortcuts; installs .clang-format in HOME.
+# Behavior: Uses XDG_CONFIG_HOME for settings and keyboard shortcuts.
 configure_vscode() {
   local action="$1"
   local dry_run="$2"
@@ -249,10 +248,6 @@ configure_vscode() {
   configure_managed_copy \
     "$action" "$REPO_DIR/vscode/keybindings.json" "$config_home/Code/User/keybindings.json" \
     "$VSCODE_KEYBINDINGS_MARKER" 'VS Code keyboard shortcuts' "$dry_run" "$force"
-
-  configure_managed_copy \
-    "$action" "$REPO_DIR/vscode/.clang-format" "$HOME/.clang-format" \
-    "$CLANG_FORMAT_MARKER" 'clang-format configuration' "$dry_run" "$force"
 
 }
 
