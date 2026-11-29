@@ -1,46 +1,97 @@
 {
-  "window.title": "${activeRepositoryName}${separator}${activeRepositoryBranchName}${separator}${dirty}${activeEditorMedium}${separator}${remoteName}",
-  "window.commandCenter": false,
-  "workbench.colorTheme": "Visual Studio Dark - C++",
-  "workbench.sideBar.location": "right",
-  "workbench.startupEditor": "none",
-  "workbench.browser.showInTitleBar": false,
-  "workbench.layoutControl.enabled": false,
-  "workbench.editor.enablePreview": false,
-  "explorer.autoReveal": false,
-  "editor.detectIndentation": false,
-  "editor.insertSpaces": true,
-  "editor.tabSize": 2,
-  "editor.rulers": [
-    80
-  ],
-  "editor.guides.bracketPairs": true,
-  "editor.stickyScroll.enabled": true,
-  "editor.linkedEditing": true,
-  "editor.formatOnSave": true,
-  "files.trimTrailingWhitespace": true,
-  "files.insertFinalNewline": true,
-  "files.trimFinalNewlines": true,
-  "python.analysis.typeCheckingMode": "basic",
-  "python.analysis.autoImportCompletions": true,
-  "python.analysis.diagnosticMode": "openFilesOnly",
-  "python-envs.alwaysUseUv": false,
-  "python-envs.terminal.autoActivationType": "command",
-  "black-formatter.importStrategy": "useBundled",
+  "window": {
+    "title": "${activeRepositoryName}${separator}${activeRepositoryBranchName}${separator}${dirty}${activeEditorMedium}${separator}${remoteName}",
+    "commandCenter": false
+  },
+  "workbench": {
+    "sideBar": {
+      "location": "right"
+    },
+    "startupEditor": "none",
+    "browser": {
+      "showInTitleBar": false
+    },
+    "layoutControl": {
+      "enabled": false
+    },
+    "editor": {
+      "enablePreview": false
+    }
+  },
+  "explorer": {
+    "autoReveal": false
+  },
+  "editor": {
+    "detectIndentation": false,
+    "insertSpaces": true,
+    "tabSize": 2,
+    "rulers": [
+      80
+    ],
+    "guides": {
+      "bracketPairs": true
+    },
+    "stickyScroll": {
+      "enabled": true
+    },
+    "linkedEditing": true,
+    "formatOnSave": true
+  },
+  "files": {
+    "trimTrailingWhitespace": true,
+    "insertFinalNewline": true,
+    "trimFinalNewlines": true
+  },
+  "python": {
+    "analysis": {
+      "typeCheckingMode": "basic",
+      "autoImportCompletions": true,
+      "diagnosticMode": "openFilesOnly"
+    }
+  },
+  "python-envs": {
+    "alwaysUseUv": false,
+    "terminal": {
+      "autoActivationType": "command"
+    }
+  },
+  "black-formatter": {
+    "importStrategy": "useBundled"
+  },
   "[python]": {
-    "editor.defaultFormatter": "ms-python.black-formatter",
-    "editor.formatOnSave": true,
-    "editor.formatOnSaveMode": "file"
+    "editor": {
+      "defaultFormatter": "ms-python.black-formatter",
+      "formatOnSave": true,
+      "formatOnSaveMode": "file"
+    }
   },
-  "C_Cpp.formatting": "clangFormat",
-  "C_Cpp.clang_format_style": "file",
-  "C_Cpp.clang_format_fallbackStyle": "none",
+  "C_Cpp": {
+    "formatting": "clangFormat",
+    "clang_format_style": "Google",
+    "clang_format_fallbackStyle": "Google"
+  },
   "[markdown]": {
-    "files.trimTrailingWhitespace": false
+    "files": {
+      "trimTrailingWhitespace": false
+    }
   },
-  "extensions.ignoreRecommendations": true,
-  "git.autofetch": "all",
-  "telemetry.telemetryLevel": "off",
-  "chat.titleBar.openInAgentsWindow.enabled": false,
-  "chat.titleBar.signIn.enabled": false
+  "extensions": {
+    "ignoreRecommendations": true
+  },
+  "git": {
+    "autofetch": "all"
+  },
+  "telemetry": {
+    "telemetryLevel": "off"
+  },
+  "chat": {
+    "titleBar": {
+      "openInAgentsWindow": {
+        "enabled": false
+      },
+      "signIn": {
+        "enabled": false
+      }
+    }
+  }
 }

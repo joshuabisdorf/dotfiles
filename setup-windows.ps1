@@ -8,7 +8,6 @@ $script:All = $false
 $script:GitMarker = "joshuabisdorf/dotfiles:git-config"
 $script:VSCodeMarker = "joshuabisdorf/dotfiles:vscode-settings"
 $script:VSCodeKeybindingsMarker = "joshuabisdorf/dotfiles:vscode-keybindings"
-$script:ClangFormatMarker = "joshuabisdorf/dotfiles:clang-format"
 $script:TerminalMarker = "joshuabisdorf/dotfiles:windows-terminal-settings"
 $script:PowerShellMarker = "# Managed by joshuabisdorf/dotfiles: powershell-profile"
 $script:Components = @("git", "powershell", "vscode", "terminal")
@@ -291,7 +290,7 @@ function Invoke-PowerShellSetup {
 .SYNOPSIS
     Manage Windows VS Code user settings and keyboard shortcuts.
 .DESCRIPTION
-    Settings, keyboard shortcuts, and the home-directory .clang-format are copied with ownership markers.
+    Settings and keyboard shortcuts are copied with ownership markers.
 .PARAMETER Action
     Install, reinstall, or uninstall VS Code configuration.
 #>
@@ -309,10 +308,6 @@ function Invoke-VSCodeSetup {
     $keybindingsSource = Join-Path $script:RepoDir "vscode\keybindings.json"
     $keybindingsTarget = Join-Path $env:APPDATA "Code\User\keybindings.json"
     Set-ManagedCopy -Action $Action -Source $keybindingsSource -Target $keybindingsTarget -MarkerId $script:VSCodeKeybindingsMarker -Label "VS Code keyboard shortcuts"
-
-    $clangFormatSource = Join-Path $script:RepoDir "vscode\.clang-format"
-    $clangFormatTarget = Join-Path $HOME ".clang-format"
-    Set-ManagedCopy -Action $Action -Source $clangFormatSource -Target $clangFormatTarget -MarkerId $script:ClangFormatMarker -Label "clang-format configuration"
 
 }
 
