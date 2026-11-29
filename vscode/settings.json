@@ -116,7 +116,7 @@
     "editor": {
       "defaultFormatter": "ms-vscode.cpptools",
       "insertSpaces": true,
-      "tabSize": 4,
+      "tabSize": 2,
       "formatOnSave": true,
       "formatOnSaveMode": "file"
     }
@@ -125,7 +125,7 @@
     "editor": {
       "defaultFormatter": "ms-vscode.cpptools",
       "insertSpaces": true,
-      "tabSize": 4,
+      "tabSize": 2,
       "formatOnSave": true,
       "formatOnSaveMode": "file"
     }
