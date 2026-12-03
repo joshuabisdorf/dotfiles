@@ -1,166 +1,89 @@
 {
-  "window": {
-    "title": "${activeRepositoryName}${separator}${activeRepositoryBranchName}${separator}${dirty}${activeEditorMedium}${separator}${remoteName}",
-    "commandCenter": false
-  },
-  "workbench": {
-    "sideBar": {
-      "location": "right"
-    },
-    "startupEditor": "none",
-    "browser": {
-      "showInTitleBar": false
-    },
-    "layoutControl": {
-      "enabled": false
-    },
-    "editor": {
-      "enablePreview": false
-    }
-  },
-  "explorer": {
-    "autoReveal": false
-  },
-  "editor": {
-    "detectIndentation": false,
-    "insertSpaces": true,
-    "tabSize": 2,
-    "rulers": [
-      80
-    ],
-    "guides": {
-      "bracketPairs": true
-    },
-    "stickyScroll": {
-      "enabled": true
-    },
-    "linkedEditing": true,
-    "formatOnSave": true
-  },
-  "files": {
-    "trimTrailingWhitespace": true,
-    "insertFinalNewline": true,
-    "trimFinalNewlines": true
-  },
-  "git": {
-    "autofetch": "all"
-  },
-  "telemetry": {
-    "telemetryLevel": "off"
-  },
-  "chat": {
-    "titleBar": {
-      "openInAgentsWindow": {
-        "enabled": false
-      },
-      "signIn": {
-        "enabled": false
-      }
-    }
-  },
-  "extensions": {
-    "ignoreRecommendations": true
-  },
-  "dev": {
-    "containers": {
-      "defaultExtensions": [],
-      "copyGitConfig": true
-    }
-  },
-  "C_Cpp": {
-    "formatting": "clangFormat",
-    "clang_format_style": "Google",
-    "clang_format_fallbackStyle": "Google"
-  },
-  "python": {
-    "languageServer": "Pylance",
-    "analysis": {
-      "typeCheckingMode": "basic",
-      "autoImportCompletions": true,
-      "diagnosticMode": "openFilesOnly",
-      "autoSearchPaths": true,
-      "indexing": true
-    }
-  },
-  "python-envs": {
-    "alwaysUseUv": false,
-    "terminal": {
-      "autoActivationType": "command"
-    }
-  },
-  "black-formatter": {
-    "importStrategy": "useBundled"
-  },
-  "debugpy": {
-    "debugJustMyCode": true
-  },
-  "bashIde": {
-    "shellcheckPath": "",
-    "shfmt": {
-      "path": "shfmt",
-      "ignoreEditorconfig": false,
-      "languageDialect": "auto"
-    }
-  },
-  "shellcheck": {
-    "enable": true,
-    "run": "onType",
-    "enableQuickFix": true
-  },
-  "markdown": {
-    "updateLinksOnFileMove": {
-      "enabled": "prompt"
-    }
-  },
+  "C_Cpp.clang_format_fallbackStyle": "Google",
+  "C_Cpp.clang_format_style": "Google",
+  "C_Cpp.formatting": "clangFormat",
+  "bashIde.shellcheckPath": "",
+  "bashIde.shfmt.ignoreEditorconfig": false,
+  "bashIde.shfmt.languageDialect": "auto",
+  "bashIde.shfmt.path": "shfmt",
+  "black-formatter.importStrategy": "useBundled",
+  "chat.titleBar.openInAgentsWindow.enabled": false,
+  "chat.titleBar.signIn.enabled": false,
+  "debugpy.debugJustMyCode": true,
+  "dev.containers.copyGitConfig": true,
+  "dev.containers.defaultExtensions": [],
+  "editor.detectIndentation": false,
+  "editor.formatOnSave": true,
+  "editor.guides.bracketPairs": true,
+  "editor.insertSpaces": true,
+  "editor.linkedEditing": true,
+  "editor.rulers": [
+    80
+  ],
+  "editor.stickyScroll.enabled": true,
+  "editor.tabSize": 2,
+  "explorer.autoReveal": false,
+  "extensions.ignoreRecommendations": true,
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": true,
+  "git.autofetch": "all",
+  "markdown.updateLinksOnFileMove.enabled": "prompt",
+  "python.analysis.autoImportCompletions": true,
+  "python.analysis.autoSearchPaths": true,
+  "python.analysis.diagnosticMode": "openFilesOnly",
+  "python.analysis.indexing": true,
+  "python.analysis.typeCheckingMode": "basic",
+  "python.languageServer": "Pylance",
+  "python-envs.alwaysUseUv": false,
+  "python-envs.terminal.autoActivationType": "command",
+  "shellcheck.enable": true,
+  "shellcheck.enableQuickFix": true,
+  "shellcheck.run": "onType",
+  "telemetry.telemetryLevel": "off",
+  "window.commandCenter": false,
+  "window.title": "${activeRepositoryName}${separator}${activeRepositoryBranchName}${separator}${dirty}${activeEditorMedium}${separator}${remoteName}",
+  "workbench.browser.showInTitleBar": false,
+  "workbench.editor.enablePreview": false,
+  "workbench.layoutControl.enabled": false,
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
+  "workbench.startupEditor": "none",
   "[c]": {
-    "editor": {
-      "defaultFormatter": "ms-vscode.cpptools",
-      "insertSpaces": true,
-      "tabSize": 2,
-      "formatOnSave": true,
-      "formatOnSaveMode": "file"
-    }
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
   },
   "[cpp]": {
-    "editor": {
-      "defaultFormatter": "ms-vscode.cpptools",
-      "insertSpaces": true,
-      "tabSize": 2,
-      "formatOnSave": true,
-      "formatOnSaveMode": "file"
-    }
-  },
-  "[python]": {
-    "editor": {
-      "defaultFormatter": "ms-python.black-formatter",
-      "detectIndentation": false,
-      "insertSpaces": true,
-      "tabSize": 4,
-      "formatOnSave": true,
-      "formatOnSaveMode": "file"
-    }
+    "editor.defaultFormatter": "ms-vscode.cpptools",
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2
   },
   "[markdown]": {
-    "editor": {
-      "insertSpaces": true,
-      "tabSize": 2,
-      "wordWrap": "on",
-      "formatOnSave": false
-    },
-    "files": {
-      "trimTrailingWhitespace": false
-    }
+    "editor.formatOnSave": false,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "editor.wordWrap": "on",
+    "files.trimTrailingWhitespace": false
+  },
+  "[python]": {
+    "editor.defaultFormatter": "ms-python.black-formatter",
+    "editor.detectIndentation": false,
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4
   },
   "[shellscript]": {
-    "editor": {
-      "defaultFormatter": "mads-hartmann.bash-ide-vscode",
-      "insertSpaces": true,
-      "tabSize": 2,
-      "formatOnSave": true,
-      "formatOnSaveMode": "file"
-    },
-    "files": {
-      "eol": "\n"
-    }
+    "editor.defaultFormatter": "mads-hartmann.bash-ide-vscode",
+    "editor.formatOnSave": true,
+    "editor.formatOnSaveMode": "file",
+    "editor.insertSpaces": true,
+    "editor.tabSize": 2,
+    "files.eol": "\n"
   }
 }
+
