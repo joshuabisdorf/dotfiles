@@ -2,6 +2,12 @@
 
 Portable user configuration for a consistent development environment across Linux, WSL, and native Windows. This repository configures existing applications; it does not install system packages or provision a machine.
 
+## About Project
+
+This repository captures the parts of a development environment that should feel familiar when moving between a Linux shell, WSL and a Windows desktop. Shell behavior, command-line editing, Git and editor settings are split by application, so a change to a Vim preference can be reviewed independently of a PowerShell change.
+
+Choose the setup script for the operating system where the application runs. [setup-linux.sh](setup-linux.sh) serves Linux and WSL, while [setup-windows.ps1](setup-windows.ps1) serves native Windows tools. Preview the setup before installing, then inspect the relevant application directory when customizing a default.
+
 ## Goals
 
 - Keep user configuration version-controlled.
