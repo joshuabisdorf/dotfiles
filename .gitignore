@@ -20,7 +20,7 @@
 
 **/.gitconfig.local
 **/.bashrc.local
-**/.vimrc.local
+**/profile.local.ps1
 
 .netrc
 .npmrc.local

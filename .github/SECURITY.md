@@ -17,7 +17,6 @@ reporting channel can then be established.
 Security reports are appropriate for issues such as:
 
 - credentials, tokens, private keys, or other secrets exposed by the repository;
-- unsafe behavior in installation or symlink-management scripts;
 - compromised or malicious dependencies or GitHub Actions;
 - configuration that unexpectedly weakens system or account security;
 - other vulnerabilities caused by code or configuration maintained in this repository.
