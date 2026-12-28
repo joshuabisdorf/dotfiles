@@ -1,450 +1,76 @@
 # dotfiles
 
-Portable user configuration for a consistent development environment across Linux, WSL, and native Windows. This repository configures existing applications; it does not install system packages or provision a machine.
-
-## About Project
-
-This repository captures the parts of a development environment that should feel familiar when moving between a Linux shell, WSL and a Windows desktop. Shell behavior, command-line editing, Git and editor settings are split by application, so a change to a Vim preference can be reviewed independently of a PowerShell change.
-
-Choose the setup script for the operating system where the application runs. [setup-linux.sh](setup-linux.sh) serves Linux and WSL, while [setup-windows.ps1](setup-windows.ps1) serves native Windows tools. Preview the setup before installing, then inspect the relevant application directory when customizing a default.
-
-## Goals
-
-- Keep user configuration version-controlled.
-- Make several computers behave consistently without provisioning the operating system.
-- Prefer portable, understandable defaults over large frameworks.
-- Keep personal, machine-specific, and secret values outside the repository.
-- Keep the setup interface small: one entry point for Linux/WSL and one for Windows.
-- Make installation, reinstallation, dry runs, and removal explicit and reversible.
-
-## Quick start
-
-Use a normal user account, not an elevated shell. Install the host tools you intend to
-configure, inspect any existing configuration, and preview the operation before writing files.
-
-On Linux or WSL:
-
-```sh
-git clone https://github.com/joshuabisdorf/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./setup-linux.sh list
-./setup-linux.sh install --all --dry-run
-./setup-linux.sh install --all
-```
-
-On native Windows, open **PowerShell 7** (`pwsh`):
-
-```powershell
-git clone https://github.com/joshuabisdorf/dotfiles.git "$HOME/dotfiles"
-Set-Location "$HOME/dotfiles"
-.\setup-windows.ps1 list
-.\setup-windows.ps1 install -All -DryRun
-.\setup-windows.ps1 install -All
-```
-
-An `--all` / `-All` install processes all *applicable* components. A missing
-optional application may be skipped; explicitly selecting an unavailable component fails.
-Under WSL, manage Windows-side VS Code from the Windows setup entry point.
-
-**Back up existing settings before adopting them.** The scripts do not
-automatically create backups, and `--force` / `-Force` can replace unmanaged
-copied files or a PowerShell profile shim. See the
-[maintenance and recovery guide](docs/MAINTENANCE.md).
-
-## Setup interface
-
-There are exactly two setup entry points:
-
-- Linux / WSL: `./setup-linux.sh`
-- Windows: `.\setup-windows.ps1`
-
-All component-specific setup logic lives inside those two scripts. Configuration directories contain configuration, not separate installer commands.
-
-### Linux / WSL
-
-List available components:
-
-```sh
-./setup-linux.sh list
-```
-
-Install everything applicable:
-
-```sh
-./setup-linux.sh install --all
-```
-
-Install selected components:
-
-```sh
-./setup-linux.sh install git bash readline vim
-```
-
-Reapply repository configuration after changes:
-
-```sh
-./setup-linux.sh reinstall --all
-```
-
-Preview without changing anything:
-
-```sh
-./setup-linux.sh reinstall --all --dry-run
-```
-
-Remove selected managed configuration:
-
-```sh
-./setup-linux.sh uninstall git bash
-```
-
-Available Linux components are:
-
-- `git`: Git user configuration through GNU Stow;
-- `bash`: interactive Bash configuration through GNU Stow;
-- `readline`: Readline key bindings through GNU Stow;
-- `vim`: Vim configuration through GNU Stow;
-- `vscode`: VS Code settings and keyboard shortcuts on desktop Linux.
-
-Use `--all` to select every Linux component. It is a selector flag, not a component name.
-
-Under WSL, Windows-side VS Code configuration is intentionally left to the Windows setup entry point.
-
-### Windows
-
-Run setup from PowerShell 7.
-
-List available components:
-
-```powershell
-.\setup-windows.ps1 list
-```
-
-Install everything:
-
-```powershell
-.\setup-windows.ps1 install -All
-```
-
-Install selected components:
-
-```powershell
-.\setup-windows.ps1 install git powershell
-```
-
-Reapply repository configuration after changes:
-
-```powershell
-.\setup-windows.ps1 reinstall -All
-```
-
-Preview without changing anything:
-
-```powershell
-.\setup-windows.ps1 reinstall -All -DryRun
-```
-
-Remove selected managed configuration:
-
-```powershell
-.\setup-windows.ps1 uninstall vscode terminal
-```
-
-Available Windows components are:
-
-- `git`: shared Git user configuration;
-- `powershell`: PowerShell 7 Current User/All Hosts profile;
-- `vscode`: VS Code settings and keyboard shortcuts;
-- `terminal`: Windows Terminal settings.
-
-Use `-All` to select every Windows component. `--all` is also accepted for symmetry with Linux. The selector is not a component name.
-
-Use `-Force` on Windows or `--force` on Linux only when deliberately adopting an existing unmanaged **copied** configuration or PowerShell profile shim. These flags do not bypass GNU Stow's symlink conflict checks. The scripts do not make backups; inspect and save existing settings first.
-
-## Install vs. reinstall
-
-`install` is for initial setup. Managed copied/profile files that are already installed are left alone. Use `--all` on Linux or `-All` on Windows to select every component.
-
-`reinstall` reapplies the repository's current configuration. This is the normal command after changing a copied configuration or pulling such changes from Git.
-
-On Linux, GNU Stow components use `--stow` for install and `--restow` for reinstall. Because Stow creates symlinks, edits to existing linked configuration files are already visible immediately.
-
-On Windows, Git, VS Code, and Windows Terminal configuration is copied into the applications' normal user locations and tracked with small `.dotfiles-managed` sidecar ownership markers, so `reinstall` refreshes those copies. On native Linux, the VS Code settings file is likewise copied and marked. The Windows PowerShell profile itself is a small managed shim that dot-sources the repository profile directly.
-
-### Safe removal and recovery
-
-`uninstall` removes managed GNU Stow links, tracked copied settings, and the
-managed Windows PowerShell profile shim. It refuses to delete unrelated
-configuration. VS Code extensions are managed manually and are never installed
-or removed by the setup scripts. Install and manage extensions manually through
-VS Code or the `code` CLI.
-
-A Stow package can fail to install when an unmanaged file already exists at
-the target path. Back up or move the conflicting file yourself and retry;
-`--force` does **not** override Stow conflicts.
-
-For full paths, troubleshooting, and non-destructive recovery procedures, see
-[docs/MAINTENANCE.md](docs/MAINTENANCE.md).
-
-## Git
-
-Portable Git defaults include:
-
-- new repositories use `main`;
-- `git pull` rebases rather than creating a merge commit;
-- fetches prune stale remote-tracking references;
-- the first push of a new branch automatically sets its upstream;
-- `git lg` shows a compact decorated commit graph;
-- `~/.gitconfig.local` is included for identity and machine-specific settings.
-
-On Linux/WSL, `git/.gitconfig` is linked to `~/.gitconfig` with GNU Stow. On Windows, `setup-windows.ps1` copies the same file to `~/.gitconfig` and tracks ownership with `~/.gitconfig.dotfiles-managed`.
-
-Keep personal identity outside the repository:
-
-```ini
-[user]
-    name = Your Name
-    email = you@example.com
-```
-
-Save that as `~/.gitconfig.local`.
-
-If Windows already has an unmanaged `~/.gitconfig`, review it before using `-Force`; move personal settings you want to retain into `~/.gitconfig.local`.
-
-## Bash and Readline
-
-Bash keeps 10,000 history entries, suppresses duplicate history during recall, appends history instead of overwriting it, and exchanges newly entered history between concurrent interactive shells.
-
-Up and Down search backward and forward through history using the text already typed at the prompt.
-
-When Bash completion is installed by the host system, it is loaded automatically.
-
-The prompt remains close to the traditional `user@host path $` form while adding restrained color and the current Git branch or detached commit.
-
-Machine-specific interactive settings can live in `~/.bashrc.local`.
-
-## Vim
-
-Vim is configured as a lightweight CLI editor rather than an IDE.
-
-Defaults include:
-
-- line numbers;
-- spaces instead of tabs;
-- two-space indentation as the baseline;
-- filetype plugins and indentation;
-- incremental, highlighted, smart-case search;
-- predictable split placement;
-- a small scroll margin.
-
-Machine-specific overrides can live in `~/.vimrc.local`.
-
-## Visual Studio Code
-
-VS Code configuration lives in:
-
-```text
-vscode/
-├── keybindings.json
-└── settings.json
-```
-
-`settings.json` groups related settings with full-line `//` comments, which
-VS Code supports. Other JSON configuration files remain strict JSON.
-
-VS Code does not automatically reveal the active editor in the Explorer
-(`explorer.autoReveal: false`). Press `Ctrl+Shift+R` to reveal the active file
-on demand via `vscode/keybindings.json`.
-
-VS Code uses the built-in Google clang-format style directly, so no separate
-`.clang-format` file or home-directory installation is required. Projects can
-still add their own `.clang-format` when they need project-specific formatting.
-
-Settings and keyboard shortcuts use the normal VS Code user locations:
-
-- Linux: `~/.config/Code/User/` unless `XDG_CONFIG_HOME` overrides it;
-- Windows: `%APPDATA%\Code\User\`.
-
-The setup scripts copy both `settings.json` and `keybindings.json` to these
-directories. Copied VS Code settings and keyboard shortcuts each have an
-ownership marker. Unmanaged existing files are not overwritten unless force is
-explicitly requested.
-
-### Python development
-
-Install the Python, Pylance, and Black Formatter extensions manually to use the
-configured Python tooling. User settings enable basic Pylance type checking,
-auto-import suggestions, open-file diagnostics, four-space indentation, and
-Black formatting on save. The Python Debugger extension defaults to stepping
-through application code; project `launch.json` files can override that choice.
-The bundled Black formatter does not require fetching the Python `black` package
-separately after the extension is installed.
-
-The default Python environment manager remains the extension's built-in `venv`
-default. `python-envs.alwaysUseUv` is disabled to avoid automatically routing
-environment operations through uv; terminal environment activation uses commands
-rather than modifying shell startup files.
-
-### Shell development
-
-Install Bash IDE and ShellCheck manually. Bash IDE provides language features
-and formats shell files with `shfmt`; install that executable on `PATH` in the
-environment where the extension runs, including WSL or a development container.
-Shell files use two spaces and LF line endings, with automatic shell dialect
-detection.
-
-The dedicated ShellCheck extension provides diagnostics while typing and quick
-fixes. Bash IDE's separate ShellCheck integration is disabled to avoid duplicate
-diagnostics. Keep project-specific rule choices in `.shellcheckrc`.
-
-### Markdown and development containers
-
-Markdown uses visual word wrapping and preserves trailing spaces. Automatic
-formatting on save is disabled to preserve prose layout. VS Code asks before
-updating links when linked files or directories move.
-
-Dev Containers copies the host Git configuration and has no global automatic
-extension list. Configure each project's image, tools, ports, user, and any
-container-specific extensions in `.devcontainer/devcontainer.json`.
-
-## PowerShell
-
-Portable PowerShell configuration lives in:
-
-```text
-powershell/
-└── profile.ps1
-```
-
-The Windows setup entry point manages the Current User/All Hosts PowerShell profile as a small shim that dot-sources the repository's `powershell/profile.ps1`.
-
-The profile configures PSReadLine with:
-
-- 10,000 history entries;
-- duplicate suppression during recall;
-- Up/Down prefix history search;
-- Tab accepts the visible inline PSReadLine prediction first, so a suggestion such as `git pull` can be accepted from a typed `git` prefix;
-- without an inline prediction, `cd`/`Set-Location` uses Bash-like directory completion: case-sensitive matching, no unnecessary `.\\` prefix, and longest-unambiguous-prefix expansion;
-- normal PowerShell completion remains available for commands, parameters, and other non-directory cases;
-- restrained syntax colors for commands, parameters, strings, variables, numbers, comments, and related tokens.
-
-PowerShell file listings use conventional terminal distinctions:
-
-- directories are bright blue;
-- executables are bright green;
-- symbolic links are cyan;
-- PowerShell files are cyan;
-- JSON/YAML/TOML/INI files are yellow;
-- Markdown files are green;
-- common archive formats are red;
-- ordinary files keep the terminal's default foreground color.
-
-The PowerShell prompt mirrors the Bash prompt style:
-
-```text
-user@host ~/path (branch) >
-```
-
-The user/host portion is bright green, the path is bright blue, Git context is bright magenta, home is shortened to `~`, and detached HEADs display as `(@commit)`.
-
-Machine-specific PowerShell configuration can live in `profile.local.ps1` beside the Current User/All Hosts profile.
-
-Native Windows setup requires PowerShell 7 rather than Windows PowerShell 5.1.
-
-## Windows Terminal
-
-Windows Terminal configuration lives in:
-
-```text
-windows-terminal/
-└── settings.json
-```
-
-The baseline keeps Windows Terminal close to a conventional Unix terminal while remaining native to Windows:
-
-- PowerShell 7's generated `PowerShell` profile is explicitly kept visible and set as the default profile;
-- the standard `Windows PowerShell` and `Command Prompt` profiles remain available in the new-tab menu;
-- dynamic profile generation remains enabled, so installed WSL distributions and other supported shells can still appear automatically;
-- Cascadia Mono at 12 points with normal weight;
-- the built-in Campbell dark color scheme;
-- a filled block cursor;
-- 8-pixel terminal padding;
-- a fully opaque background with acrylic disabled;
-- plain-text clipboard copying;
-- 10,000 lines of scrollback history for every profile.
-
-No global `startingDirectory` is set, so each shell keeps its own normal home-directory behavior.
-
-## Installation
-
-The setup scripts configure applications that are already installed; they do not provision the operating system or install applications.
-
-Linux/WSL prerequisites for the core Stow-managed configuration:
-
-- Git
-- Bash
-- GNU Stow
-- Vim, if using the `vim` component
-
-The optional Linux `vscode` component manages user configuration files without invoking the VS Code CLI.
-
-Windows setup requires PowerShell 7. Git, VS Code, and Windows Terminal should be installed for their respective components.
-
-Clone the repository and inspect available components:
-
-```sh
-git clone https://github.com/joshuabisdorf/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-./setup-linux.sh list
-```
-
-On Windows:
-
-```powershell
-git clone https://github.com/joshuabisdorf/dotfiles.git $HOME\dotfiles
-cd $HOME\dotfiles
-.\setup-windows.ps1 list
-```
-
-## Maintenance and documentation conventions
-
-The [maintenance guide](docs/MAINTENANCE.md) documents application targets,
-the symlink/copy ownership model, safety behavior, and recovery. The
-[documentation style guide](STYLE.md) describes the repository's language-specific
-conventions: PowerShell comment-based help and concise Bash/ShellCheck-friendly
-function comments. No generated documentation build is required.
-
-Make runtime and configuration changes separately from documentation-only
-changes when feasible. Verify the documented command syntax against the setup
-scripts and run their dry runs before performing live installation.
-
-## CI
-
-CI validates both public setup entry points.
-
-Linux validation covers Bash syntax, ShellCheck, Git and Vim configuration, strict JSON settings, component listing, dry runs, Stow install/reinstall/uninstall behavior, and Bash defaults.
-
-Windows validation parses PowerShell, validates JSON settings, checks the component interface, tests profile/prompt behavior and terminal defaults, exercises the Windows all-components dry run, and verifies that obsolete component installer scripts are absent.
+A personal reference library of configuration files for Linux, WSL, and Windows.
+Browse the files, copy the ones you want, or use individual settings as needed.
+
+There are no installation scripts, automatic symlinks, package managers, or
+extension installation routines. Applications and extensions are managed manually.
+
+## Configuration library
+
+| File | Application | Typical destination |
+| --- | --- | --- |
+| [bash/.bashrc](bash/.bashrc) | Bash | `~/.bashrc` |
+| [readline/.inputrc](readline/.inputrc) | GNU Readline | `~/.inputrc` |
+| [git/.gitconfig](git/.gitconfig) | Git | `~/.gitconfig` (Linux/WSL/Windows) |
+| [vim/.vimrc](vim/.vimrc) | Vim | `~/.vimrc` |
+| [powershell/profile.ps1](powershell/profile.ps1) | PowerShell 7 | `$PROFILE.CurrentUserAllHosts` |
+| [vscode/settings.json](vscode/settings.json) | VS Code | User settings |
+| [vscode/keybindings.json](vscode/keybindings.json) | VS Code | User keyboard shortcuts |
+| [windows-terminal/settings.json](windows-terminal/settings.json) | Windows Terminal | User settings |
+
+## Usage
+
+Open the relevant file and review its contents. Back up your existing settings
+before manually copying or merging anything. Cloning or pulling this repository
+does not install or update your local configuration.
+
+- **VS Code:** Open **Preferences: Open User Settings (JSON)** or
+  **Preferences: Open Keyboard Shortcuts (JSON)** from the Command Palette.
+  Copy the relevant configuration. Install any desired extensions yourself.
+- **PowerShell:** Use PowerShell 7 and run `$PROFILE.CurrentUserAllHosts` to
+  display the destination for the profile.
+- **Windows Terminal:** Open Settings and choose **Open JSON file**.
+- **Linux/WSL:** Review the dotfiles before copying them to your home directory.
+  Use native Windows user settings for Windows-side VS Code.
+
+### VS Code tooling
+
+The settings include preferences for C/C++, Python, Markdown, shell scripts,
+and Dev Containers. Install the corresponding extensions manually as needed:
+
+| Extension | ID |
+| --- | --- |
+| C/C++ | `ms-vscode.cpptools` |
+| Python | `ms-python.python` |
+| Python Debugger | `ms-python.debugpy` |
+| Pylance | `ms-python.vscode-pylance` |
+| Python Environments | `ms-python.vscode-python-envs` |
+| Black Formatter | `ms-python.black-formatter` |
+| Bash IDE | `mads-hartmann.bash-ide-vscode` |
+| ShellCheck | `timonwong.shellcheck` |
+| Dev Containers | `ms-vscode-remote.remote-containers` |
+
+Bash IDE formatting requires `shfmt` in the environment where it runs.
+Black Formatter uses its bundled formatter. Project-specific configuration
+belongs in the project itself.
+
+## Existing installations
+
+If you previously used the setup scripts, your existing files remain in place.
+Before moving or deleting an old checkout, inspect any symbolic links and
+PowerShell profile shims that reference it. Back up and replace them with
+independent copies if you no longer want that dependency. Old
+`.dotfiles-managed` sidecar files are no longer used; remove them manually
+only after confirming their purpose. Do not delete your actual settings.
 
 ## Security
 
-Do not commit credentials, private keys, access tokens, or other secrets.
-
-Examples of values that should remain outside version control include:
-
-- SSH private keys;
-- API keys and access tokens;
-- passwords and credentials;
-- secret `.env` files;
-- authentication cookies or sessions;
-- private certificates;
-- personal Git identity in `~/.gitconfig.local`;
-- machine-specific shell settings.
-
-See [`.github/SECURITY.md`](.github/SECURITY.md) for vulnerability reporting guidance.
+Keep credentials, tokens, private keys, personal Git identity, and machine-specific
+overrides outside this public repository. Git supports `~/.gitconfig.local`,
+Bash supports `~/.bashrc.local`, Vim supports `~/.vimrc.local`, and PowerShell
+supports `profile.local.ps1` beside the Current User/All Hosts profile.
 
 ## License
 
-This repository is released under the [Zero-Clause BSD (0BSD) license](LICENSE).
-
-You may use, copy, modify, and redistribute the contents for any purpose, with or without fee. Attribution is not required.
+[Zero-Clause BSD (0BSD)](LICENSE).
