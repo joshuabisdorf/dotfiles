@@ -3,7 +3,6 @@
 !.env.example
 !.env.*.example
 
-# Private keys and certificates
 *.key
 *.pem
 *.p12
@@ -14,18 +13,15 @@
 **/id_ed25519
 **/id_xmss
 
-# SSH runtime and machine-specific files
 **/known_hosts
 **/known_hosts.old
 **/authorized_keys
 **/config.local
 
-# Local user overrides
 **/.gitconfig.local
 **/.bashrc.local
 **/.vimrc.local
 
-# Credentials and local secret stores
 .netrc
 .npmrc.local
 .pypirc
@@ -33,26 +29,22 @@
 .azure/
 .gnupg/
 
-# OS metadata
 .DS_Store
 .AppleDouble
 .LSOverride
 Thumbs.db
 Desktop.ini
 
-# Editor and temporary files
 *.swp
 *.swo
 *~
 .idea/
 
-# Logs and caches
 *.log
 .cache/
 __pycache__/
 *.py[cod]
 
-# Local backup files
 *.bak
 *.backup
 *.orig
