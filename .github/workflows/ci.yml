@@ -24,14 +24,14 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
 
       - name: Install test dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install --yes shellcheck vim
+          sudo apt-get install --yes shellcheck
 
       - name: Validate Bash syntax
         run: |
@@ -50,27 +50,9 @@ jobs:
           test "$(git config --file git/.gitconfig --get push.autoSetupRemote)" = "true"
           git config --file git/.gitconfig --get alias.lg >/dev/null
 
-      - name: Validate Vim configuration
-        run: |
-          vim -Nu vim/.vimrc -n -es +'qa!'
-          grep -q '^set expandtab$' vim/.vimrc
-          grep -q '^set tabstop=2$' vim/.vimrc
-          grep -q '^set shiftwidth=2$' vim/.vimrc
-          grep -q '^set softtabstop=2$' vim/.vimrc
-
       - name: Validate JSON settings
         run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
-
-          # VS Code settings use full-line // comments; other JSON stays strict.
-          settings = Path("vscode/settings.json").read_text(encoding="utf-8")
-          json.loads("\n".join(
-              line for line in settings.splitlines()
-              if not line.lstrip().startswith("//")
-          ))
-          PY
+          python3 -m json.tool vscode/settings.json >/dev/null
           python3 -m json.tool vscode/keybindings.json >/dev/null
           python3 -m json.tool windows-terminal/settings.json >/dev/null
 
@@ -79,7 +61,6 @@ jobs:
         run: |
           export HOME="$(mktemp -d)"
           cp bash/.bashrc "$HOME/.bashrc"
-          cp readline/.inputrc "$HOME/.inputrc"
           bash --noprofile --rcfile "$HOME/.bashrc" -ic '
             test "$HISTSIZE" = "10000"
             test "$HISTFILESIZE" = "10000"
@@ -93,7 +74,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
 

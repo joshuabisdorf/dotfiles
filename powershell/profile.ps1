@@ -1,17 +1,3 @@
-# Portable PowerShell defaults shared across hosts.
-
-<#
-.SYNOPSIS
-    Compute case-sensitive directory completion for cd and Set-Location.
-.DESCRIPTION
-    Handles unquoted directory names at the end of a filesystem command; other inputs are left to default PowerShell completion.
-.PARAMETER Line
-    Command line entered at the prompt.
-.PARAMETER Cursor
-    Zero-based cursor position.
-.OUTPUTS
-    PSCustomObject - Handled, Start, Length, and replacement Text.
-#>
 function Get-DotfilesDirectoryCompletion {
     param(
         [Parameter(Mandatory)]
@@ -194,8 +180,6 @@ if ($psReadLine) {
     Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
 }
 
-# Keep file listings close to conventional Unix shell colors while leaving
-# ordinary files at the terminal's default foreground color.
 $PSStyle.FileInfo.Directory = $PSStyle.Foreground.BrightBlue
 $PSStyle.FileInfo.SymbolicLink = $PSStyle.Foreground.Cyan
 $PSStyle.FileInfo.Executable = $PSStyle.Foreground.BrightGreen
@@ -214,14 +198,6 @@ foreach ($extension in @(".zip", ".7z", ".tar", ".gz", ".tgz", ".bz2", ".xz")) {
     $PSStyle.FileInfo.Extension[$extension] = $PSStyle.Foreground.Red
 }
 
-<#
-.SYNOPSIS
-    Render Git branch or detached-HEAD context for the prompt.
-.DESCRIPTION
-    Returns no context if Git is unavailable or the location is not a repository.
-.OUTPUTS
-    System.String - Context or an empty string.
-#>
 function Get-DotfilesGitContext {
     if (-not (Get-Command git -CommandType Application -ErrorAction SilentlyContinue)) {
         return ""
@@ -249,12 +225,6 @@ function Get-DotfilesGitContext {
     return ""
 }
 
-<#
-.SYNOPSIS
-    Shorten the user's home prefix in the prompt path.
-.OUTPUTS
-    System.String - Display path.
-#>
 function Get-DotfilesPromptPath {
     $path = (Get-Location).Path
 
@@ -270,14 +240,6 @@ function Get-DotfilesPromptPath {
     return $path
 }
 
-<#
-.SYNOPSIS
-    Render the Git-aware user@host PowerShell prompt.
-.DESCRIPTION
-    Restores global LASTEXITCODE after inspecting Git state.
-.OUTPUTS
-    System.String - Colorized prompt.
-#>
 function prompt {
     $previousExitCode = $global:LASTEXITCODE
 

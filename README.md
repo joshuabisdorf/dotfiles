@@ -11,9 +11,7 @@ extension installation routines. Applications and extensions are managed manuall
 | File | Application | Typical destination |
 | --- | --- | --- |
 | [bash/.bashrc](bash/.bashrc) | Bash | `~/.bashrc` |
-| [readline/.inputrc](readline/.inputrc) | GNU Readline | `~/.inputrc` |
 | [git/.gitconfig](git/.gitconfig) | Git | `~/.gitconfig` (Linux/WSL/Windows) |
-| [vim/.vimrc](vim/.vimrc) | Vim | `~/.vimrc` |
 | [powershell/profile.ps1](powershell/profile.ps1) | PowerShell 7 | `$PROFILE.CurrentUserAllHosts` |
 | [vscode/settings.json](vscode/settings.json) | VS Code | User settings |
 | [vscode/keybindings.json](vscode/keybindings.json) | VS Code | User keyboard shortcuts |
@@ -68,7 +66,7 @@ only after confirming their purpose. Do not delete your actual settings.
 
 Keep credentials, tokens, private keys, personal Git identity, and machine-specific
 overrides outside this public repository. Git supports `~/.gitconfig.local`,
-Bash supports `~/.bashrc.local`, Vim supports `~/.vimrc.local`, and PowerShell
+Bash supports `~/.bashrc.local`, and PowerShell
 supports `profile.local.ps1` beside the Current User/All Hosts profile.
 
 ## License
