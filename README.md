@@ -1,10 +1,8 @@
 # dotfiles
 
 A personal reference library of configuration files for Linux, WSL, and Windows.
-Browse the files, copy the ones you want, or use individual settings as needed.
-
-There are no installation scripts, automatic symlinks, package managers, or
-extension installation routines. Applications and extensions are managed manually.
+Open a file on GitHub, copy its contents, and paste them into the corresponding
+local configuration file. No repository clone or installation is required.
 
 ## Configuration library
 
@@ -20,8 +18,8 @@ extension installation routines. Applications and extensions are managed manuall
 ## Usage
 
 Open the relevant file and review its contents. Back up your existing settings
-before manually copying or merging anything. Cloning or pulling this repository
-does not install or update your local configuration.
+before pasting or merging the contents. Each configuration is independent of
+this repository.
 
 - **VS Code:** Open **Preferences: Open User Settings (JSON)** or
   **Preferences: Open Keyboard Shortcuts (JSON)** from the Command Palette.
@@ -52,15 +50,6 @@ and Dev Containers. Install the corresponding extensions manually as needed:
 Bash IDE formatting requires `shfmt` in the environment where it runs.
 Black Formatter uses its bundled formatter. Project-specific configuration
 belongs in the project itself.
-
-## Existing installations
-
-If you previously used the setup scripts, your existing files remain in place.
-Before moving or deleting an old checkout, inspect any symbolic links and
-PowerShell profile shims that reference it. Back up and replace them with
-independent copies if you no longer want that dependency. Old
-`.dotfiles-managed` sidecar files are no longer used; remove them manually
-only after confirming their purpose. Do not delete your actual settings.
 
 ## Security
 

@@ -28,7 +28,7 @@ if ! shopt -oq posix; then
   fi
 fi
 
-__dotfiles_git_context() {
+__git_context() {
   command -v git >/dev/null 2>&1 || return 0
 
   local ref
@@ -44,9 +44,9 @@ __dotfiles_git_context() {
 
 # shellcheck disable=SC2016
 if [[ -t 1 ]]; then
-  PS1='\[\033[01;32m\]\u@\h\[\033[00m\] \[\033[01;34m\]\w\[\033[01;35m\]$(__dotfiles_git_context)\[\033[00m\] \$ '
+  PS1='\[\033[01;32m\]\u@\h\[\033[00m\] \[\033[01;34m\]\w\[\033[01;35m\]$(__git_context)\[\033[00m\] \$ '
 else
-  PS1='\u@\h \w$(__dotfiles_git_context) \$ '
+  PS1='\u@\h \w$(__git_context) \$ '
 fi
 
 if [[ -r "$HOME/.bashrc.local" ]]; then

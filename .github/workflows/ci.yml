@@ -147,7 +147,7 @@ jobs:
             "[Microsoft.PowerShell.PSConsoleReadLine]::AcceptSuggestion"
           )
           $directoryCompletionIndex = $profileText.IndexOf(
-            '$completion = Get-DotfilesDirectoryCompletion'
+            '$completion = Get-DirectoryCompletion'
           )
 
           if ($acceptSuggestionIndex -lt 0) {
@@ -162,18 +162,18 @@ jobs:
 
           $completionRoot = Join-Path $env:RUNNER_TEMP "completion-root"
           New-Item -ItemType Directory -Path $completionRoot -Force | Out-Null
-          foreach ($name in @("Desktop", "Documents", "Downloads", "dotfiles")) {
+          foreach ($name in @("Desktop", "Documents", "Downloads", "development")) {
             New-Item -ItemType Directory -Path (Join-Path $completionRoot $name) -Force | Out-Null
           }
 
           Push-Location $completionRoot
           try {
             foreach ($case in @(
-              @{ Input = "cd d"; Expected = "dotfiles\" },
-              @{ Input = "cd do"; Expected = "dotfiles\" },
-              @{ Input = "cd dot"; Expected = "dotfiles\" }
+              @{ Input = "cd d"; Expected = "development\" },
+              @{ Input = "cd de"; Expected = "development\" },
+              @{ Input = "cd dev"; Expected = "development\" }
             )) {
-              $completion = Get-DotfilesDirectoryCompletion -Line $case.Input -Cursor $case.Input.Length
+              $completion = Get-DirectoryCompletion -Line $case.Input -Cursor $case.Input.Length
 
               if (-not $completion.Handled) {
                 throw "Directory completion did not handle: $($case.Input)"
@@ -186,7 +186,7 @@ jobs:
               }
             }
 
-            $uppercase = Get-DotfilesDirectoryCompletion -Line "cd D" -Cursor 4
+            $uppercase = Get-DirectoryCompletion -Line "cd D" -Cursor 4
             if (-not $uppercase.Handled -or $null -ne $uppercase.Text) {
               throw "Case-sensitive completion must not choose among Desktop/Documents/Downloads."
             }

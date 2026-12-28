@@ -1,4 +1,4 @@
-function Get-DotfilesDirectoryCompletion {
+function Get-DirectoryCompletion {
     param(
         [Parameter(Mandatory)]
         [string]$Line,
@@ -159,7 +159,7 @@ if ($psReadLine) {
             return
         }
 
-        $completion = Get-DotfilesDirectoryCompletion -Line $line -Cursor $cursor
+        $completion = Get-DirectoryCompletion -Line $line -Cursor $cursor
 
         if ($completion.Handled) {
             if ($null -ne $completion.Text) {
@@ -198,7 +198,7 @@ foreach ($extension in @(".zip", ".7z", ".tar", ".gz", ".tgz", ".bz2", ".xz")) {
     $PSStyle.FileInfo.Extension[$extension] = $PSStyle.Foreground.Red
 }
 
-function Get-DotfilesGitContext {
+function Get-GitContext {
     if (-not (Get-Command git -CommandType Application -ErrorAction SilentlyContinue)) {
         return ""
     }
@@ -225,7 +225,7 @@ function Get-DotfilesGitContext {
     return ""
 }
 
-function Get-DotfilesPromptPath {
+function Get-PromptPath {
     $path = (Get-Location).Path
 
     if ($path -eq $HOME) {
@@ -245,8 +245,8 @@ function prompt {
 
     $userName = [Environment]::UserName
     $hostName = [Environment]::MachineName
-    $path = Get-DotfilesPromptPath
-    $gitContext = Get-DotfilesGitContext
+    $path = Get-PromptPath
+    $gitContext = Get-GitContext
 
     $global:LASTEXITCODE = $previousExitCode
 
